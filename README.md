@@ -36,9 +36,15 @@ Early. The domain is in place:
   converts to the UTF-16BE-without-BOM file channel; `PayloadApi` emits the
   operation field map for the JSON API body.
 
-Next: CSV ingestion, the return parser (ARCC001RET — accepted/rejected with
-CodErro), and an operation-screen demo (send a batch — CSV / manual / DB — fix
-the flagged rows, send, reconcile the return).
+- **`Ingestion`** — `CsvReader` maps the positional, `;`-separated upload (§13)
+  into raw inputs (header discarded, optional columns blank-tolerant, dateless
+  `AAAAMMDD` expanded to `AAAA-MM-DD`), for ARCC001 and ARCC002.
+- **`Retorno`** — `RetParser` reads the return files (ARCC001RET / ARCC002RET)
+  into accepted/rejected items carrying the `CodErro`, keyed by CPF+contract so
+  the sender can reconcile. Tolerant of leading noise before the XML.
+
+Next: an operation-screen demo (send a batch — CSV / manual / DB — fix the
+flagged rows, send, reconcile the return).
 
 ## Development
 

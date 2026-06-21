@@ -30,8 +30,14 @@ Early. The domain is in place:
   stopping at the first, so the operator can fix all flagged rows at once. The
   retro/gap windows (ERCC0027/0032), absent from the public manual, are opt-in.
 
-Next: serialization (XML file layout + JSON API), CSV ingestion, the return
-parser, and an operation-screen demo (send a batch — CSV / manual / DB — fix
+- **`Serialization`** — `XmlWriter` emits the `<ARCC001>`/`<ARCC002>` layouts
+  (fields in spec order, optional ones omitted when null); `NomeArquivo` builds
+  and parses the `<tipo>_<ISPB>_<AAAAMMDD>_<NNNNN>` file name; `Encoding`
+  converts to the UTF-16BE-without-BOM file channel; `PayloadApi` emits the
+  operation field map for the JSON API body.
+
+Next: CSV ingestion, the return parser (ARCC001RET — accepted/rejected with
+CodErro), and an operation-screen demo (send a batch — CSV / manual / DB — fix
 the flagged rows, send, reconcile the return).
 
 ## Development

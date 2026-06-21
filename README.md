@@ -23,11 +23,16 @@ Early. The domain is in place:
   digits, `CnpjBase`, `Contrato`, `Beneficio`, `DataSrcc`) per the field
   dictionary, plus the raw `OperacaoInput` (ARCC001) and `ConsultaInput`
   (ARCC002) — the correctable shapes a source produces.
+- **`Validation`** — the ERCC oracle. `ValidadorArcc001` runs the full §11/§12
+  rule set (formats, domains, the INSS/benefit and event/settlement conditional
+  rules, batch CPF+contract duplicates) and `ValidadorArcc002` the consultation
+  subset. Both accumulate every `Violacao` (code + field + message) instead of
+  stopping at the first, so the operator can fix all flagged rows at once. The
+  retro/gap windows (ERCC0027/0032), absent from the public manual, are opt-in.
 
-Next: the `Validation` engine (the ERCC oracle for ARCC001 + ARCC002),
-serialization (XML file layout + JSON API), CSV ingestion, the return parser,
-and an operation-screen demo (send a batch — CSV / manual / DB — fix the
-flagged rows, send, reconcile the return).
+Next: serialization (XML file layout + JSON API), CSV ingestion, the return
+parser, and an operation-screen demo (send a batch — CSV / manual / DB — fix
+the flagged rows, send, reconcile the return).
 
 ## Development
 

@@ -1,0 +1,41 @@
+{
+    "name": "carlosvoliv/srcc-toolkit",
+    "description": "Build, validate and serialize SRCC (consigned-credit registry / Núclea) ARCC001 messages from the public spec MAPX-OP093-2021 — a framework-agnostic PHP engine with a regulatory (ERCC) rule validator.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["srcc", "nuclea", "consigned-credit", "consignado", "arcc001", "febraban", "validation", "ddd", "fintech"],
+    "authors": [
+        {
+            "name": "Carlos E V Oliveira",
+            "email": "vazkdu@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "laravel/pint": "^1.18"
+    },
+    "autoload": {
+        "psr-4": {
+            "Srcc\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Srcc\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test",
+        "format": "pint"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

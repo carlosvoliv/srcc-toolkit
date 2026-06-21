@@ -1,0 +1,24 @@
+{
+    "name": "carlosvoliv/srcc-toolkit-demo-server",
+    "description": "Thin HTTP backend for the srcc-toolkit demo (not part of the library).",
+    "type": "project",
+    "license": "MIT",
+    "repositories": [
+        { "type": "path", "url": "../../" }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "carlosvoliv/srcc-toolkit": "@dev"
+    },
+    "autoload": {
+        "psr-4": {
+            "Demo\\": "."
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
